@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Something For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a0510;--bg2:#7a0a1f;--ink:#ffeef0;--acc:#ff8da1;--card:rgba(20,0,5,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a0510;--bg2:#7a0a1f;--ink:#ffeef0;--acc:#ff8da1;--card:rgba(20,0,5,.45)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Playfair Display',Georgia,serif;overflow-x:hidden}
+.script{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 22px;text-align:center;background:linear-gradient(var(--bg),var(--bg2))}
+h1,h2{margin:0 0 14px;color:var(--acc);font-size:2.6rem;line-height:1.1}
+p{max-width:34ch;line-height:1.7;font-size:1.05rem}
+#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-top:env(safe-area-inset-top,0px)}
+#lock .h{font-size:3rem;color:var(--acc)}
+.dots{display:flex;gap:12px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--acc)}.dots i.on{background:var(--acc)}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:14px}
+.pad button{height:64px;border-radius:50%;border:1px solid var(--acc);background:var(--card);color:var(--ink);font:600 1.4rem 'Playfair Display',serif}
+.pad button:active{background:var(--acc);color:var(--bg)}
+#msg{min-height:1.4em;font-size:.95rem;opacity:.85}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#main{display:none}#main.show{display:block;animation:in 1.2s}@keyframes in{from{opacity:0}}
+.rv{opacity:0;transform:translateY(26px);transition:all 1s}.rv.v{opacity:1;transform:none}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:420px;width:100%;margin-top:18px}
+.pol{background:#fff;padding:8px 8px 26px;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:rotate(var(--r));color:#555;font-size:.8rem}
+.pol div{aspect-ratio:1;background:linear-gradient(135deg,var(--acc),var(--bg2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.2rem;opacity:1}
+.letter{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:28px 22px;max-width:420px;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.letter p{max-width:none;margin:0 0 14px}
+.songs{display:flex;flex-direction:column;gap:12px;width:100%;max-width:380px;margin-top:14px}
+.song{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:12px;text-align:left}
+.song b{width:48px;height:48px;border-radius:8px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:1.3rem}
+.song small{opacity:.7}
+#fin{position:relative;overflow:hidden}
+.fh{position:absolute;top:-30px;color:var(--acc);animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(115vh) rotate(40deg)}}
+.cue{margin-top:30px;opacity:.7;animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(8px)}}
+.s{opacity:.85;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px}
+.heart{border:1px solid var(--acc);background:var(--card);color:var(--ink);border-radius:16px;min-height:110px;padding:12px;font:inherit;font-size:.95rem;line-height:1.4;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.heart:active{transform:scale(.96)}
+.heart.o{background:var(--acc);color:var(--bg)}
+.heart .big{font-size:2.4rem}
+.cp{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+.coupon{position:relative;border:2px dashed var(--acc);border-radius:14px;background:var(--card);padding:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.coupon b{display:block;color:var(--acc);font-size:1.15rem;margin-bottom:4px}
+.coupon small{opacity:.8}
+.coupon.r{opacity:.55;border-style:solid}
+.coupon.r::after{content:"REDEEMED ✅";position:absolute;right:12px;top:12px;font-size:.75rem;border:2px solid var(--acc);color:var(--acc);padding:2px 8px;border-radius:6px;transform:rotate(-8deg);font-weight:700}
+ol.pr{max-width:400px;text-align:left;padding-left:1.3rem;line-height:1.6}
+ol.pr li{margin-bottom:14px}
+.j{display:block;opacity:.75;font-size:.9rem;font-style:italic}
+#t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;z-index:5}
+#t.on{opacity:1}
+.st{width:100%;max-width:400px;display:flex;flex-direction:column;gap:12px}
+.stat{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:14px;text-align:left}
+.stat b{display:block;font-size:2rem;color:var(--acc)}
+</style></head><body>
+<div id="lock"><div class="h">❤</div><div class="script" style="font-size:1.8rem">Enter your birthday (month &amp; day)</div>
+<div class="dots"><i></i><i></i><i></i><i></i></div><div id="msg"></div>
+<div class="pad" id="pad"></div></div>
+<div id="main">
+<section><div class="script rv" style="font-size:1.6rem">for Nana</div><h1 class="script rv" style="font-size:4rem">I Love You</h1><p class="rv">A little something to remind you that I love you, in the brightest or darkest days.</p><div class="cue">scroll down ↓</div></section>
+<section><h2 class="script rv">Our Little Moments</h2><p class="rv">This could be us right now if we were a little bit serious 😂😂😂</p><div class="wall rv"><div class="pol" style="--r:-3deg"><div>🙈😳</div>Our first date</div><div class="pol" style="--r:2deg"><div>🧳😎</div>That trip</div><div class="pol" style="--r:3deg"><div>🤪🤪</div>Us, being silly</div><div class="pol" style="--r:-2deg"><div>😁😘</div>My favorite smile</div><div class="pol" style="--r:-4deg"><div>🍕🥂</div>Date night</div><div class="pol" style="--r:3deg"><div>💑💞</div>Forever</div></div></section>
+<section><h2 class="script rv">My Dearest,</h2><div class="letter rv"><p>Do you have the faintest idea what you have done to me?</p><p>I was perfectly capable of living before you. I had my pleasures, my ambitions, my splendid little vanities. And now I find myself remembering how you take your tea. Your tea! As though this were a matter of extraordinary importance.</p><p>I have become ridiculous.</p><p>I want to quarrel with you in the morning and kiss you before either of us has won. I want your feet against mine when it’s cold. I want to grow old enough to complain about the same stories you have told me a hundred times.</p><p>And God help me, I want the hundred and first.</p><p>I have loved beautiful things before. I have desired them, possessed them, grown weary of them. But you.</p><p>I have seen you tired, impatient, quite impossible to please. I have watched you say something foolish and laugh at your own joke.</p><p>And each time I think, with increasing alarm, there are.</p><p>Not some angel. Not some magnificent creature fashioned for my worship.</p><p>You. Entirely, infuriatingly you! 🥹</p><p>Yours Only 😂<br><span class="script" style="font-size:1.8rem;color:var(--acc)">Sydney Gandani</span></p></div></section>
+<section><h2 class="script rv">Our Song</h2><div class="songs rv"><div class="song"><b>♪</b><div>Just the Two of Us<br><small>our song 🎶</small></div></div></div><p class="rv">Playing this and pretending we’re a very serious, perfectly romantic couple 😂😂</p></section>
+<section><h2 class="script">Reasons I Love You</h2><p class="s">Tap a heart. Some are sweet, some are true.</p><div class="grid" id="hs"></div></section>
+<section><h2 class="script">Love Coupons</h2><p class="s">Tap to redeem. No refunds, no expiry, terms apply 😂</p><div class="cp" id="cs"></div></section>
+<section><h2 class="script">My 2027 Promises</h2><p class="s">Signed, sealed, and mostly believable.</p><ol class="pr"><li>I will love you louder every day.<span class="j">Bonus: I will stop pretending I didn’t hear you 😂</span></li><li>I will make you laugh, even when you’re trying to stay serious.<span class="j">Especially then.</span></li><li>I will always pick up your call.<span class="j">Unless I’m asleep. Then call twice.</span></li><li>I will choose you, again and again.<span class="j">And I’ll let you have the last word. Sometimes.</span></li></ol></section>
+<section><h2 class="script">Our Totally Real Stats</h2><p class="s">Researched by me, approved by nobody.</p><div class="st" id="st"></div></section>
+<div id="t"></div>
+<section id="fin"><h1 class="script rv" style="font-size:3.2rem;position:relative">I love you, to the moon and back</h1></section>
+</div>
+<script>
+var CODE="0420",buf="",pad=document.getElementById("pad"),dots=document.querySelectorAll(".dots i"),msg=document.getElementById("msg");
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(function(k){var b=document.createElement("button");b.textContent=k;if(!k)b.style.visibility="hidden";b.onclick=function(){press(k)};pad.appendChild(b)});
+function draw(){dots.forEach(function(d,i){d.className=i<buf.length?"on":""})}
+function press(k){if(k==="⌫")buf=buf.slice(0,-1);else if(buf.length<4)buf+=k;draw();
+if(buf.length===4){if(buf===CODE){document.getElementById("lock").style.display="none";document.getElementById("main").className="show";go()}else{msg.textContent="Eka Paswaaad!";pad.className="pad shake";setTimeout(function(){pad.className="pad";buf="";draw()},450)}}}
+function go(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("v")})},{threshold:.2});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+var f=document.getElementById("fin");for(var i=0;i<24;i++){var s=document.createElement("span");s.className="fh";s.textContent="❤";s.style.left=Math.random()*95+"%";s.style.fontSize=(12+Math.random()*18)+"px";s.style.animationDuration=(5+Math.random()*6)+"s";s.style.animationDelay=(-Math.random()*8)+"s";f.appendChild(s)}}
+var R=["You laugh at your own jokes, and it’s the best part of my day 😂","The way you remember little things","You make ordinary days feel like a gift","Your smile (yes, that one)","You’re stubborn, and I love you anyway 😅","Home feels like wherever you are"];
+var hs=document.getElementById("hs");
+R.forEach(function(r){var b=document.createElement("button");b.className="heart";b.innerHTML='<span class="big">❤️</span>';b.onclick=function(){var o=b.classList.toggle("o");b.innerHTML=o?r:'<span class="big">❤️</span>'};hs.appendChild(b)});
+var C=[["One free massage","Valid on tired days"],["One argument I let you win","Use it wisely"],["You choose the movie","I will not complain (much)"],["Breakfast in bed","Coffee not included"],["One long hug, no phones","Minimum 60 seconds"]];
+var cs=document.getElementById("cs"),tt=document.getElementById("t"),tm;
+C.forEach(function(c){var b=document.createElement("button");b.className="coupon";b.innerHTML="<b>"+c[0]+"</b><small>"+c[1]+"</small>";b.onclick=function(){if(b.classList.contains("r"))return;b.classList.add("r");tt.textContent="Redeemed! Sydney has been notified 😂";tt.className="on";clearTimeout(tm);tm=setTimeout(function(){tt.className=""},2200)};cs.appendChild(b)});
+var S=[[4000,"Times you said “I’m fine”","(you were not fine)"],[3,"Times I was wrong","(allegedly)"],[999,"Number of kisses so far","(and counting)","/1,000,000"],[100,"% chance I’d choose you again","(no refunds)"]],st=document.getElementById("st");
+S.forEach(function(s){var d=document.createElement("div");d.className="stat";d.innerHTML="<b>0</b>"+s[1]+"<br><small style='opacity:.7'>"+s[2]+"</small>";st.appendChild(d);d._n=s[0];d._x=s[3]||""});
+var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;sio.unobserve(e.target);var b=e.target.querySelector("b"),n=e.target._n,k=0,iv=setInterval(function(){k+=Math.ceil(n/40);if(k>=n){k=n;clearInterval(iv)}b.textContent=k.toLocaleString()+(e.target._x||"")},35)})},{threshold:.5});
+document.querySelectorAll(".stat").forEach(function(e){sio.observe(e)});
+</script></body></html>
